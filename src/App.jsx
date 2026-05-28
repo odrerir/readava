@@ -26,7 +26,7 @@ export default function App() {
 
   const [isFinished, setIsFinished] = useState(false);
 
-  // armazena o tempo final quando o usuário aperta "Parar"
+  // Store the final time when the user presses "Stop"
   const [finalSeconds, setFinalSeconds] = useState(null);
 
   // TIMER EFFECT
@@ -78,12 +78,12 @@ export default function App() {
 
   // TOTAL HOURS
   const totalHours = useMemo(() => {
-    // Use finalSeconds (tempo final) quando o usuário apertou "Parar"
+    // Use finalSeconds (final time) when the user pressed "Stop"
     if (finalSeconds != null && finalSeconds > 0) {
       return finalSeconds / 3600;
     }
 
-    // Caso contrário, use o tempo manual informado
+    // Otherwise, use the manually entered time
     const h = Number(hours) || 0;
 
     const m = Number(minutes) || 0;
@@ -220,7 +220,7 @@ export default function App() {
                 </h2>
               </div>
 
-              {/* BUTTONS: posicionados à direita do cronômetro */}
+              {/* BUTTONS: positioned to the right of the stopwatch */}
               <div className="flex items-center gap-3 ml-4">
 
                 {/* START / CONTINUE */}
